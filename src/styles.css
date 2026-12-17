@@ -1,0 +1,665 @@
+﻿:root { --blue: #0646c8; --deep: #03103f; --sky: #bfe0ff; --cream: #fff8ea; --gold: #ffc21a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--deep); color: var(--cream); font: 400 17px/1.6 'DM Sans', system-ui, sans-serif; overflow-x: clip; }
+h1, h2, h3, .pill, .tabs button { font-family: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif; }
+a { color: inherit; text-decoration: none; }
+body::after { content: ''; position: fixed; inset: -50%; z-index: 30; pointer-events: none; opacity: .09;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .8s steps(4) infinite; }
+@keyframes grain { 25% { transform: translate(3%, -2%) } 50% { transform: translate(-2%, 3%) } 75% { transform: translate(2%, 2%) } }
+nav { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px 4vw;
+  background: linear-gradient(rgba(2,8,34,.75), transparent); }
+nav img { width: 82px; display: block; }
+nav div { display: flex; gap: 26px; align-items: center; font-size: 15px; }
+.pill { display: inline-block; background: var(--cream); color: var(--blue); padding: 7px 20px; border-radius: 99px; font-weight: 600; }
+.pill.big { padding: 13px 30px; font-size: 18px; margin-top: 22px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.stage { position: relative; }
+.pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.night .pin { background: radial-gradient(ellipse 60% 70% at 66% 48%, #2d68ee 0, #0d35a8 34%, #04124a 68%, #020722 100%); }
+.royal .pin { background: linear-gradient(174deg, #d9dce6 0 17%, #04309c 17.2% 40%, #1650d6 40.3%, #06268a 100%); }
+.sky .pin { background: radial-gradient(ellipse 80% 70% at 62% 38%, #dcefff 0, #7dbcf7 36%, #1766d6 74%, #073a9c 100%); }
+.beam { position: absolute; top: -30%; left: 40%; width: 60vw; height: 120%; transform: rotate(18deg); transform-origin: top;
+  background: radial-gradient(ellipse closest-side, rgba(255,255,255,.14), transparent); animation: sway 9s ease-in-out infinite alternate; }
+@keyframes sway { to { transform: rotate(8deg) } }
+.pin::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 190px 20px rgba(0,4,30,.55); }
+.fallback { position: absolute; right: 6vw; top: 12%; height: 70%; max-width: 88vw; object-fit: contain; }
+.chapters { position: absolute; z-index: 2; left: 6vw; top: 50%; width: min(440px, 40vw); }
+.chapters article { position: absolute; top: 0; opacity: 0; transform: translateY(calc(-50% + 36px)); filter: blur(10px); transition: .6s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.chapters article.on { opacity: 1; transform: translateY(-50%); filter: none; }
+.chapters h2 { font-size: clamp(38px, 5.4vw, 78px); line-height: 1.02; font-weight: 700; margin: 8px 0 16px; text-shadow: 0 8px 34px rgba(0,8,50,.5); }
+.chapters p { text-shadow: 0 2px 14px rgba(0,8,50,.65); }
+.sky .chapters, .royal .chapters { color: #fff; }
+.sky .chapters article { background: rgba(4,30,110,.42); backdrop-filter: blur(10px); padding: 24px 26px; border-radius: 24px; }
+.royal .chapters { top: 58%; }
+.kicker { color: var(--gold); font-weight: 700; font-size: 14px; }
+.hint { position: absolute; z-index: 2; right: 6vw; bottom: 38px; font-size: 14px; opacity: .8; animation: bob 1.6s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(8px) } }
+
+.realfill { height: 360vh; background: radial-gradient(ellipse at 50% 55%, #1148c4, #03103f 75%); }
+.realfill .pin { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; padding: 84px 20px 24px; }
+.realfill .pin::after { display: none; }
+.realfill header { text-align: center; }
+.realfill h2 { font-size: clamp(30px, 4vw, 54px); line-height: 1.1; }
+.realfill h2 b { color: var(--gold); display: inline-block; min-width: 3.2ch; }
+.realfill svg { width: auto; height: auto; max-width: min(100%, 1040px); min-height: 0; flex: 0 1 auto; aspect-ratio: 1338 / 1175; border-radius: 28px; box-shadow: 0 50px 90px -30px #000c; overflow: hidden; }
+.pourline { fill: none; stroke-width: 24; stroke-linecap: round; }
+
+.gallery, .menu { padding: 120px 6vw; }
+@media (max-width: 900px) { .gallery, .menu { padding: 90px 20px; } }
+.gallery > h2, .menu > h2 { font-size: clamp(36px, 5vw, 70px); text-align: center; margin-bottom: 48px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; max-width: 1180px; margin: auto; }
+figure, li { perspective: 900px; list-style: none; }
+.card { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .2s ease-out; }
+.card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, -40%), rgba(255,255,255,.28), transparent 55%); }
+figure .card { border-radius: 26px; overflow: hidden; box-shadow: 0 34px 60px -20px #000a; aspect-ratio: 4/5; }
+figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+figcaption { position: absolute; inset: auto 0 0; padding: 40px 20px 18px; font: 600 20px 'Fredoka', sans-serif; background: linear-gradient(transparent, rgba(2,8,34,.88)); }
+figure:nth-child(3n+2) { margin-top: 56px; }
+.reveal { opacity: 0; transform: translateY(60px) rotateX(12deg); transition: opacity .8s, transform .9s cubic-bezier(.2,.8,.2,1); }
+.reveal.seen { opacity: 1; transform: none; }
+
+.menu { background: var(--blue); }
+.tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 44px; }
+.tabs button { background: transparent; color: var(--cream); border: 2px solid rgba(255,255,255,.45); border-radius: 99px; padding: 9px 20px; font-size: 16px; cursor: pointer; }
+.tabs button[aria-selected='true'] { background: var(--cream); color: var(--blue); border-color: var(--cream); }
+.menu ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; max-width: 1000px; margin: auto; }
+.menu li { width: 290px; animation: rise .6s backwards cubic-bezier(.2,.8,.2,1); }
+@keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.94) } }
+.menu li .card { background: linear-gradient(#0a50dc, #06339a); border: 1px solid rgba(255,255,255,.3); border-radius: 26px; padding: 16px; text-align: center; box-shadow: 0 28px 44px -20px #000b; }
+.menu li img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 16px; transform: translateZ(34px); }
+.menu ul.tall li { width: 176px; }
+.menu ul.tall img { aspect-ratio: 104/176; }
+.menu h3 { font-size: 19px; line-height: 1.25; margin-top: 12px; }
+.menu li p { font-weight: 700; color: var(--gold); }
+.menu > a { display: table; margin: 40px auto 0; }
+
+.moment { position: relative; min-height: 100vh; display: flex; align-items: flex-end; padding: 8vh 6vw; overflow: hidden; }
+.moment > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; animation: kenburns 18s ease-in-out infinite alternate; }
+@keyframes kenburns { to { transform: scale(1.12) } }
+.moment::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(2,8,34,.92)); }
+.moment div { position: relative; z-index: 1; max-width: 560px; }
+.moment h2 { font-size: clamp(36px, 5vw, 68px); line-height: 1.05; margin-bottom: 12px; }
+footer { text-align: center; padding: 60px 20px; }
+footer img { width: 170px; }
+
+@media (max-width: 900px) {
+  nav div a:not(.pill) { display: none; }
+  .chapters { left: 20px; right: 20px; width: auto; top: auto; bottom: 48px; }
+  .chapters article { bottom: 0; top: auto; left: 0; right: 0; transform: translateY(30px); }
+  .chapters article.on { transform: none; }
+  .royal .chapters { top: auto; }
+  .chapters h2 { margin: 4px 0 8px; font-size: 38px; }
+  .sky .chapters article { padding: 16px 18px; }
+  .beam { left: -10%; width: 130vw; }
+  .hint { display: none; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  figure:nth-child(3n+2) { margin-top: 0; }
+  .menu ul { gap: 14px; }
+  .menu li { width: calc(50% - 7px); }
+  .menu li .card { padding: 9px; border-radius: 18px; }
+  .menu h3 { font-size: 15px; }
+  .menu ul.tall li { width: calc(50% - 7px); }
+  .realfill { height: 300vh; }
+}
+@media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .moment { display: block; min-height: 0; padding: 0 0 56px; }
+  .moment > img { position: static; display: block; height: auto; animation: none; }
+  .moment::after { display: none; }
+  .moment div { padding: 28px 20px 0; }
+}
+@media (min-width: 901px) {
+  .moment { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 5vw; padding: 100px 6vw; }
+  .moment > img { position: static; grid-column: 2; grid-row: 1; height: 82vh; width: auto; max-width: 100%; justify-self: center; border-radius: 28px; animation: none; box-shadow: 0 50px 90px -30px #000c; }
+  .moment::after { display: none; }
+  .moment div { grid-column: 1; grid-row: 1; }
+}
+
+/* LABAN HOUSE TYPOGRAPHY */
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.pill, .tabs button, .kicker, .hint, nav div {
+  font-family: 'DM Sans', sans-serif;
+}
+
+figcaption {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 25px;
+}
+
+
+/* LABAN HOUSE - BALANCED FULLSCREEN BOWL */
+
+.realfill {
+  height: 360vh;
+  width: 100%;
+  background: radial-gradient(ellipse at 50% 50%, #164bc4, #061747 78%);
+}
+
+.realfill .pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 105px 20px 25px;
+  overflow: hidden;
+}
+
+.realfill header {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.realfill svg {
+  position: relative;
+  display: block;
+  flex: 0 1 auto;
+  width: min(70vw, 900px);
+  height: auto;
+  max-width: 100%;
+  max-height: 70vh;
+  aspect-ratio: 1338 / 1175;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.realfill .pin::after {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .realfill .pin {
+    padding: 120px 12px 20px;
+  }
+
+  .realfill svg {
+    width: 96vw;
+    max-height: 65vh;
+  }
+}
+
+/* END BALANCED BOWL */
+
+/* SIGNATURE DESSERT EDITORIAL SCENE */
+
+.signature-scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  padding: 90px 7vw;
+  background:
+    radial-gradient(ellipse at 75% 50%, #1746a9 0%, transparent 52%),
+    linear-gradient(115deg, #020b2d, #092b7d 65%, #03123d);
+  color: #fff;
+}
+
+.signature-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  padding: 35px 0;
+}
+
+.signature-kicker {
+  display: block;
+  color: #f5c64b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.signature-copy h2 {
+  font-size: clamp(48px, 6vw, 88px);
+  line-height: 0.98;
+  letter-spacing: -3px;
+  margin: 0 0 28px;
+}
+
+.signature-copy h2 em {
+  color: #f5c64b;
+  font-weight: 500;
+}
+
+.signature-copy p {
+  max-width: 390px;
+  color: rgba(255,255,255,.78);
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.signature-visual {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.signature-visual img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  max-height: 76vh;
+  object-fit: contain;
+  filter: drop-shadow(0 35px 55px rgba(0,0,0,.35));
+  animation: signatureFloat 6s ease-in-out infinite;
+}
+
+.signature-caption {
+  position: absolute;
+  bottom: -22px;
+  right: 4%;
+  color: rgba(255,255,255,.65);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@keyframes signatureFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@media (max-width: 800px) {
+  .signature-scene {
+    grid-template-columns: 1fr;
+    padding: 100px 24px 70px;
+    text-align: center;
+  }
+
+  .signature-copy {
+    margin: auto;
+  }
+
+  .signature-copy p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .signature-visual img {
+    max-height: 48vh;
+  }
+
+  .signature-caption {
+    right: 0;
+    left: 0;
+    bottom: -12px;
+    text-align: center;
+  }
+}
+
+/* END SIGNATURE SCENE */
+
+
+/* Koshari product images: fit fully inside their frames */
+.card {
+  overflow: hidden;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+  box-sizing: border-box;
+}
+/* Consistent full-size image frames across every menu category */
+.menu li .card {
+  overflow: hidden;
+}
+
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 220px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+/* Keep milkshake image proportions consistent too */
+.menu ul.tall li .card img {
+  height: 220px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+}
+
+/* FINAL FIX — show complete menu images without cropping */
+.menu li .card {
+  overflow: hidden;
+}
+
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 220px !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  border-radius: 12px !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  background: transparent;
+}
+
+.menu ul.tall li .card img {
+  height: 220px !important;
+  object-fit: contain !important;
+}
+
+
+/* Fill menu image frames edge to edge */
+.menu li .card {
+  padding: 12px !important;
+  overflow: hidden;
+}
+
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 190px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+
+.menu ul.tall li .card img {
+  height: 190px !important;
+}
+
+
+/* New Arrivals — wider cards for wide product photographs */
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li {
+  width: 390px !important;
+  flex: 0 1 390px !important;
+}
+
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li .card img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 760px) {
+  .menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li {
+    width: calc(100% - 20px) !important;
+    flex: 0 1 calc(100% - 20px) !important;
+  }
+}
+
+/* New Arrivals — wider cards for wide product photographs */
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li {
+  width: 390px !important;
+  flex: 0 1 390px !important;
+}
+
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li .card img {
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 760px) {
+  .menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li {
+    width: calc(100% - 20px) !important;
+    flex: 0 1 calc(100% - 20px) !important;
+  }
+}
+
+/* New Arrivals — remove excess image spacing */
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li .card {
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li .card img {
+  width: 100% !important;
+  height: 250px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+
+/* New Arrivals: reduce excessive top space */
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li .card {
+  padding-top: 4px !important;
+  justify-content: flex-start !important;
+}
+
+.menu:has(.tabs button:nth-child(5)[aria-selected="true"]) li .card img {
+  transform: translateY(-32px) !important;
+  margin-bottom: -32px !important;
+}
+
+
+/* FINAL — remove excess space above menu images */
+.menu li .card {
+  padding: 0 12px 16px !important;
+  overflow: hidden;
+}
+
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 210px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border-radius: 12px !important;
+}
+
+
+/* FINAL MENU IMAGE ALIGNMENT */
+.menu li .card {
+  overflow: hidden;
+}
+
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 220px !important;
+  aspect-ratio: 3 / 2 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 12px !important;
+  transform: none !important;
+}
+
+@media (max-width: 760px) {
+  .menu li .card img {
+    height: 170px !important;
+  }
+}
+
+
+/* Equal spacing around every menu image */
+.menu li .card img {
+  width: 100% !important;
+  height: 220px !important;
+  box-sizing: border-box !important;
+  padding: 12px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+  margin: 0 auto !important;
+  border-radius: 16px !important;
+}
+
+
+/* Larger, consistently aligned menu images */
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 250px !important;
+  box-sizing: border-box !important;
+  padding: 5px !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border-radius: 14px !important;
+  transform: none !important;
+}
+
+@media (max-width: 760px) {
+  .menu li .card img {
+    height: 190px !important;
+  }
+}
+
+
+/* Uniform image frames for all menu products */
+.menu li .card {
+  padding: 16px !important;
+  box-sizing: border-box !important;
+}
+
+.menu li .card img {
+  display: block !important;
+  width: 100% !important;
+  height: 190px !important;
+  aspect-ratio: 3 / 2 !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 12px !important;
+  transform: none !important;
+}
+
+
+/* GALLERY IMAGE FIX — affects only the Gallery section */
+.gallery .grid figure .card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.gallery .grid figure .card > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery .grid figure .card > figcaption {
+  z-index: 2;
+}
+
+/* Gallery — full-bleed hero card images */
+.gallery .grid figure {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.gallery .grid figure .card {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.gallery .grid figure .card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+.gallery .grid figure .card > figcaption {
+  z-index: 2;
+}
+
+/* Slightly zoom Gallery images to fill the cards */
+.gallery .grid figure .card > img {
+  object-fit: cover;
+  transform: scale(1.10);
+  transform-origin: center;
+}
+
+
+
+/* Seamless transition: bowl scene into signature scene */
+#bowl {
+  background: radial-gradient(ellipse 60% 70% at 66% 48%, #2d68ee 0, #0d35a8 34%, #04124a 68%, #020722 100%);
+}
+
+#bowl + .signature-scene {
+  background: radial-gradient(ellipse 60% 70% at 66% 48%, #2d68ee 0, #0d35a8 34%, #04124a 68%, #020722 100%);
+  border: 0;
+  margin-top: 0;
+}
+
+/* Keep the transition smooth without affecting the section content */
+#bowl + .signature-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(2,7,34,.0), transparent);
+}
